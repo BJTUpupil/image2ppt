@@ -1,0 +1,77 @@
+{
+  "$defs": {
+    "SvgTextMode": {
+      "enum": [
+        "text",
+        "path_for_final"
+      ],
+      "title": "SvgTextMode",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "asset_key": {
+      "title": "Asset Key",
+      "type": "string"
+    },
+    "asset_type": {
+      "const": "composite_svg",
+      "default": "composite_svg",
+      "title": "Asset Type",
+      "type": "string"
+    },
+    "title": {
+      "title": "Title",
+      "type": "string"
+    },
+    "view_box": {
+      "default": "0 0 1600 900",
+      "title": "View Box",
+      "type": "string"
+    },
+    "width": {
+      "default": 1600,
+      "exclusiveMinimum": 0,
+      "title": "Width",
+      "type": "integer"
+    },
+    "height": {
+      "default": 900,
+      "exclusiveMinimum": 0,
+      "title": "Height",
+      "type": "integer"
+    },
+    "layout_type": {
+      "default": "general",
+      "title": "Layout Type",
+      "type": "string"
+    },
+    "content": {
+      "additionalProperties": true,
+      "title": "Content",
+      "type": "object"
+    },
+    "style": {
+      "additionalProperties": true,
+      "title": "Style",
+      "type": "object"
+    },
+    "insert_mode": {
+      "const": "single_svg_object",
+      "default": "single_svg_object",
+      "title": "Insert Mode",
+      "type": "string"
+    },
+    "text_mode": {
+      "$ref": "#/$defs/SvgTextMode",
+      "default": "text"
+    }
+  },
+  "required": [
+    "asset_key",
+    "title"
+  ],
+  "title": "SvgAssetSpec",
+  "type": "object"
+}

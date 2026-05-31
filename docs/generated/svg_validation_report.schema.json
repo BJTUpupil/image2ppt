@@ -1,0 +1,91 @@
+{
+  "$defs": {
+    "SvgQualityGrade": {
+      "enum": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "title": "SvgQualityGrade",
+      "type": "string"
+    },
+    "SvgValidationIssue": {
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "title": "Code",
+          "type": "string"
+        },
+        "message": {
+          "title": "Message",
+          "type": "string"
+        },
+        "severity": {
+          "enum": [
+            "blocking",
+            "warning"
+          ],
+          "title": "Severity",
+          "type": "string"
+        }
+      },
+      "required": [
+        "code",
+        "message",
+        "severity"
+      ],
+      "title": "SvgValidationIssue",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "asset_key": {
+      "title": "Asset Key",
+      "type": "string"
+    },
+    "pass": {
+      "title": "Pass",
+      "type": "boolean"
+    },
+    "score": {
+      "maximum": 1.0,
+      "minimum": 0.0,
+      "title": "Score",
+      "type": "number"
+    },
+    "grade": {
+      "$ref": "#/$defs/SvgQualityGrade"
+    },
+    "blocking_issues": {
+      "items": {
+        "$ref": "#/$defs/SvgValidationIssue"
+      },
+      "title": "Blocking Issues",
+      "type": "array"
+    },
+    "warnings": {
+      "items": {
+        "$ref": "#/$defs/SvgValidationIssue"
+      },
+      "title": "Warnings",
+      "type": "array"
+    },
+    "fix_suggestions": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Fix Suggestions",
+      "type": "array"
+    }
+  },
+  "required": [
+    "asset_key",
+    "pass",
+    "score",
+    "grade"
+  ],
+  "title": "SvgValidationReport",
+  "type": "object"
+}

@@ -1,0 +1,87 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "op": {
+      "enum": [
+        "setViewBox",
+        "moveGroup",
+        "setStrokeWidth",
+        "replaceText",
+        "removeUnsafeElement"
+      ],
+      "title": "Op",
+      "type": "string"
+    },
+    "value": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "integer"
+        },
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Value"
+    },
+    "target_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Target Id"
+    },
+    "selector": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Selector"
+    },
+    "dx": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Dx"
+    },
+    "dy": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Dy"
+    }
+  },
+  "required": [
+    "op"
+  ],
+  "title": "SvgPatchOperation",
+  "type": "object"
+}

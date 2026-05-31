@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "image2ppt"
+version = "0.1.0"
+description = "Agent-legible image to PowerPoint pipeline with screenshot diff and repair."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+  "numpy>=1.24",
+  "pillow>=10",
+  "pydantic>=2",
+]
+
+[project.scripts]
+image2ppt = "image2ppt.ui:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.image2ppt]
+architecture_layers = ["types", "config", "repo", "service", "runtime", "ui"]

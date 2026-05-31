@@ -1,0 +1,60 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "asset_key": {
+      "title": "Asset Key",
+      "type": "string"
+    },
+    "title": {
+      "title": "Title",
+      "type": "string"
+    },
+    "domain": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Domain",
+      "type": "array"
+    },
+    "scenario": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Scenario",
+      "type": "array"
+    },
+    "layout_type": {
+      "default": "general",
+      "title": "Layout Type",
+      "type": "string"
+    },
+    "description": {
+      "default": "",
+      "title": "Description",
+      "type": "string"
+    },
+    "view_box": {
+      "default": "0 0 1600 900",
+      "title": "View Box",
+      "type": "string"
+    },
+    "style": {
+      "additionalProperties": true,
+      "title": "Style",
+      "type": "object"
+    },
+    "tags": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Tags",
+      "type": "array"
+    }
+  },
+  "required": [
+    "asset_key",
+    "title"
+  ],
+  "title": "SvgAssetBrief",
+  "type": "object"
+}

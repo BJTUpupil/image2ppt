@@ -1,0 +1,126 @@
+{
+  "$defs": {
+    "SvgTextMode": {
+      "enum": [
+        "text",
+        "path_for_final"
+      ],
+      "title": "SvgTextMode",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "asset_key": {
+      "title": "Asset Key",
+      "type": "string"
+    },
+    "asset_type": {
+      "const": "composite_svg",
+      "default": "composite_svg",
+      "title": "Asset Type",
+      "type": "string"
+    },
+    "title": {
+      "title": "Title",
+      "type": "string"
+    },
+    "domain": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Domain",
+      "type": "array"
+    },
+    "scenario": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Scenario",
+      "type": "array"
+    },
+    "layout_type": {
+      "default": "general",
+      "title": "Layout Type",
+      "type": "string"
+    },
+    "tags": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Tags",
+      "type": "array"
+    },
+    "style": {
+      "additionalProperties": true,
+      "title": "Style",
+      "type": "object"
+    },
+    "aspect_ratio": {
+      "default": "16:9",
+      "title": "Aspect Ratio",
+      "type": "string"
+    },
+    "view_box": {
+      "default": "0 0 1600 900",
+      "title": "View Box",
+      "type": "string"
+    },
+    "ppt_insert_mode": {
+      "const": "single_svg_object",
+      "default": "single_svg_object",
+      "title": "Ppt Insert Mode",
+      "type": "string"
+    },
+    "text_mode": {
+      "$ref": "#/$defs/SvgTextMode",
+      "default": "text"
+    },
+    "editable_in_ppt": {
+      "default": false,
+      "title": "Editable In Ppt",
+      "type": "boolean"
+    },
+    "regeneration_supported": {
+      "default": true,
+      "title": "Regeneration Supported",
+      "type": "boolean"
+    },
+    "source_file": {
+      "default": "source.svg",
+      "title": "Source File",
+      "type": "string"
+    },
+    "clean_file": {
+      "default": "clean.svg",
+      "title": "Clean File",
+      "type": "string"
+    },
+    "preview_file": {
+      "default": "preview.png",
+      "title": "Preview File",
+      "type": "string"
+    },
+    "version": {
+      "default": "v1",
+      "title": "Version",
+      "type": "string"
+    },
+    "license": {
+      "default": "local-created",
+      "title": "License",
+      "type": "string"
+    },
+    "validation_passed": {
+      "default": false,
+      "title": "Validation Passed",
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "asset_key",
+    "title"
+  ],
+  "title": "SvgManifest",
+  "type": "object"
+}

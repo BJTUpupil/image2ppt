@@ -1,0 +1,392 @@
+{
+  "$defs": {
+    "Background": {
+      "additionalProperties": false,
+      "properties": {
+        "color": {
+          "default": "#FFFFFF",
+          "title": "Color",
+          "type": "string"
+        }
+      },
+      "title": "Background",
+      "type": "object"
+    },
+    "Bounds": {
+      "additionalProperties": false,
+      "properties": {
+        "x": {
+          "minimum": 0,
+          "title": "X",
+          "type": "number"
+        },
+        "y": {
+          "minimum": 0,
+          "title": "Y",
+          "type": "number"
+        },
+        "width": {
+          "exclusiveMinimum": 0,
+          "title": "Width",
+          "type": "number"
+        },
+        "height": {
+          "exclusiveMinimum": 0,
+          "title": "Height",
+          "type": "number"
+        }
+      },
+      "required": [
+        "x",
+        "y",
+        "width",
+        "height"
+      ],
+      "title": "Bounds",
+      "type": "object"
+    },
+    "CompositeSvgElement": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "minLength": 1,
+          "title": "Id",
+          "type": "string"
+        },
+        "bbox": {
+          "$ref": "#/$defs/Bounds"
+        },
+        "opacity": {
+          "default": 1.0,
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Opacity",
+          "type": "number"
+        },
+        "type": {
+          "const": "compositeSvg",
+          "default": "compositeSvg",
+          "title": "Type",
+          "type": "string"
+        },
+        "asset_key": {
+          "minLength": 1,
+          "title": "Asset Key",
+          "type": "string"
+        },
+        "svg_source": {
+          "minLength": 1,
+          "title": "Svg Source",
+          "type": "string"
+        },
+        "preview_source": {
+          "minLength": 1,
+          "title": "Preview Source",
+          "type": "string"
+        },
+        "preserve_aspect_ratio": {
+          "default": true,
+          "title": "Preserve Aspect Ratio",
+          "type": "boolean"
+        },
+        "insert_mode": {
+          "const": "single_svg_object",
+          "default": "single_svg_object",
+          "title": "Insert Mode",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "bbox",
+        "asset_key",
+        "svg_source",
+        "preview_source"
+      ],
+      "title": "CompositeSvgElement",
+      "type": "object"
+    },
+    "FitMode": {
+      "enum": [
+        "stretch",
+        "contain",
+        "cover"
+      ],
+      "title": "FitMode",
+      "type": "string"
+    },
+    "ImageElement": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "minLength": 1,
+          "title": "Id",
+          "type": "string"
+        },
+        "bbox": {
+          "$ref": "#/$defs/Bounds"
+        },
+        "opacity": {
+          "default": 1.0,
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Opacity",
+          "type": "number"
+        },
+        "type": {
+          "const": "image",
+          "default": "image",
+          "title": "Type",
+          "type": "string"
+        },
+        "source": {
+          "minLength": 1,
+          "title": "Source",
+          "type": "string"
+        },
+        "fit": {
+          "$ref": "#/$defs/FitMode",
+          "default": "stretch"
+        }
+      },
+      "required": [
+        "id",
+        "bbox",
+        "source"
+      ],
+      "title": "ImageElement",
+      "type": "object"
+    },
+    "RectElement": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "minLength": 1,
+          "title": "Id",
+          "type": "string"
+        },
+        "bbox": {
+          "$ref": "#/$defs/Bounds"
+        },
+        "opacity": {
+          "default": 1.0,
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Opacity",
+          "type": "number"
+        },
+        "type": {
+          "const": "rect",
+          "default": "rect",
+          "title": "Type",
+          "type": "string"
+        },
+        "fill": {
+          "default": "#FFFFFF",
+          "title": "Fill",
+          "type": "string"
+        },
+        "stroke": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Stroke"
+        },
+        "stroke_width": {
+          "default": 0.0,
+          "minimum": 0.0,
+          "title": "Stroke Width",
+          "type": "number"
+        },
+        "radius": {
+          "default": 0.0,
+          "minimum": 0.0,
+          "title": "Radius",
+          "type": "number"
+        }
+      },
+      "required": [
+        "id",
+        "bbox"
+      ],
+      "title": "RectElement",
+      "type": "object"
+    },
+    "Slide": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "minLength": 1,
+          "title": "Id",
+          "type": "string"
+        },
+        "background": {
+          "$ref": "#/$defs/Background"
+        },
+        "elements": {
+          "items": {
+            "discriminator": {
+              "mapping": {
+                "compositeSvg": "#/$defs/CompositeSvgElement",
+                "image": "#/$defs/ImageElement",
+                "rect": "#/$defs/RectElement",
+                "text": "#/$defs/TextElement"
+              },
+              "propertyName": "type"
+            },
+            "oneOf": [
+              {
+                "$ref": "#/$defs/ImageElement"
+              },
+              {
+                "$ref": "#/$defs/CompositeSvgElement"
+              },
+              {
+                "$ref": "#/$defs/RectElement"
+              },
+              {
+                "$ref": "#/$defs/TextElement"
+              }
+            ]
+          },
+          "title": "Elements",
+          "type": "array"
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "title": "Slide",
+      "type": "object"
+    },
+    "SlideSize": {
+      "additionalProperties": false,
+      "properties": {
+        "width": {
+          "exclusiveMinimum": 0,
+          "title": "Width",
+          "type": "integer"
+        },
+        "height": {
+          "exclusiveMinimum": 0,
+          "title": "Height",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "width",
+        "height"
+      ],
+      "title": "SlideSize",
+      "type": "object"
+    },
+    "TextAlign": {
+      "enum": [
+        "left",
+        "center",
+        "right"
+      ],
+      "title": "TextAlign",
+      "type": "string"
+    },
+    "TextElement": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "minLength": 1,
+          "title": "Id",
+          "type": "string"
+        },
+        "bbox": {
+          "$ref": "#/$defs/Bounds"
+        },
+        "opacity": {
+          "default": 1.0,
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Opacity",
+          "type": "number"
+        },
+        "type": {
+          "const": "text",
+          "default": "text",
+          "title": "Type",
+          "type": "string"
+        },
+        "text": {
+          "title": "Text",
+          "type": "string"
+        },
+        "color": {
+          "default": "#111111",
+          "title": "Color",
+          "type": "string"
+        },
+        "font_family": {
+          "default": "Arial",
+          "title": "Font Family",
+          "type": "string"
+        },
+        "font_size": {
+          "default": 24.0,
+          "exclusiveMinimum": 0.0,
+          "title": "Font Size",
+          "type": "number"
+        },
+        "bold": {
+          "default": false,
+          "title": "Bold",
+          "type": "boolean"
+        },
+        "align": {
+          "$ref": "#/$defs/TextAlign",
+          "default": "left"
+        }
+      },
+      "required": [
+        "id",
+        "bbox",
+        "text"
+      ],
+      "title": "TextElement",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "version": {
+      "const": "image2ppt.spec.v1",
+      "default": "image2ppt.spec.v1",
+      "title": "Version",
+      "type": "string"
+    },
+    "slide_size": {
+      "$ref": "#/$defs/SlideSize"
+    },
+    "slides": {
+      "items": {
+        "$ref": "#/$defs/Slide"
+      },
+      "minItems": 1,
+      "title": "Slides",
+      "type": "array"
+    },
+    "metadata": {
+      "additionalProperties": true,
+      "title": "Metadata",
+      "type": "object"
+    }
+  },
+  "required": [
+    "slide_size",
+    "slides"
+  ],
+  "title": "PresentationSpec",
+  "type": "object"
+}
